@@ -1,17 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 export function Hero() {
-  const heroWords = [
-    "The",
-    "General",
-    "Intelligence",
-    "Company",
-    "Of",
-    "New",
-    "York",
-  ];
+  const line1 = ["The", "General", "Intelligence"];
+  const line2 = ["Company", "Of", "New", "York"];
 
   return (
     <div data-navbar-theme="dark" id="hero">
@@ -19,130 +11,117 @@ export function Hero() {
         className="relative w-full"
         style={{ marginLeft: "calc(50% - 50vw)", marginRight: "calc(50% - 50vw)", width: "100vw" }}
       >
-        <div
-          className="relative min-h-[800px] w-full lg:min-h-auto"
-          style={{ aspectRatio: "1553 / 1450" }}
-        >
-          <div className="absolute inset-0">
+        <div className="relative h-[200vh] w-full">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
             <Image
               alt=""
-              className="object-cover object-[50%_40%]"
+              className="object-cover object-[50%_45%]"
               fill
               priority
               sizes="100vw"
               src="/images/spring-hero-4.webp"
             />
+            <div className="absolute inset-0 bg-black/5" />
           </div>
 
-          <div className="relative flex h-full w-full flex-col items-start justify-start pt-20">
-            <div className="relative mx-auto flex h-full w-full max-w-[1440px] flex-1 flex-col">
-              <h1
-                className="home-hero-title relative z-10 mx-auto max-w-[24ch] pt-8 text-center font-ppmondwest text-[32px] font-normal leading-[110%] tracking-[-1.08px] text-white [font-feature-settings:'liga'_off] [font-kerning:none] sm:text-[48px] md:pt-16 lg:text-[54px] 3xl:text-[64px]"
-                style={{ textShadow: "0 0 4.978px rgba(255,255,255,0.80)" }}
-              >
-                {heroWords.map((word, index) => (
-                  <span key={word + index} style={{ display: "inline-block" }}>
-                    {word}
-                    {index === heroWords.length - 1 ? "" : "\u00A0"}
-                  </span>
-                ))}
-              </h1>
+          {/* Sticky Viewport */}
+          <div className="sticky top-0 flex h-dvh w-full flex-col items-center justify-between">
 
-              <div className="z-20 mx-auto mt-8 max-w-[340px] p-[18px] pb-10 pr-10 lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:mx-0">
-                <div className="flex flex-col items-end text-center lg:gap-3 lg:text-right">
-                  <div
-                    className="relative hidden h-[18px] w-[35px] transition-all duration-[250ms] ease-[cubic-bezier(0.4,0,0.2,1)] lg:block"
-                  >
-                    <svg
-                      className="absolute inset-0 opacity-100 transition-opacity duration-[250ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
-                      fill="none"
-                      height="18"
-                      viewBox="0 0 35 18"
-                      width="35"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <rect fill="#CFD3CF" height="1.77441" width="33.7188" x="0.820312" y="15.6016" />
-                      <rect fill="#CFD3CF" height="1.77441" width="9.45312" x="12.9531" y="5.9043" />
-                      <rect fill="#CFD3CF" height="1.77441" width="3.54688" x="27.1172" y="10.209" />
-                      <rect fill="#CFD3CF" height="1.77441" width="3.54688" x="4.85938" y="10.209" />
-                      <rect fill="#CFD3CF" height="1.77441" transform="rotate(90 18.5469 0)" width="3.54688" x="18.5469" />
-                    </svg>
-                  </div>
-                  <p
-                    className="max-w-[26ch] font-af text-[15px] font-medium leading-[140%] tracking-[-0.15px]"
-                    style={{ color: "#F3F5F2" }}
-                  >
-                    Agentic companies are on the horizon, and we&apos;re building them
-                  </p>
+            {/* Navbar */}
+            <div className="absolute inset-x-0 top-12 z-110 flex justify-center px-6">
+              <nav className="flex items-center gap-8 rounded-3xl border border-white/30 bg-white/10 px-8 py-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.15)] backdrop-blur-[20px]">
+                <div className="mr-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="#FEFFFC">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
                 </div>
-              </div>
+                {/* FIX 1: nav links use inline color because text-white doesn't resolve in this Tailwind v4 setup */}
+                <Link href="/about" className="font-af text-[15px] font-semibold hover:opacity-80" style={{ color: "#FEFFFC" }}>About</Link>
+                <Link href="/writing" className="font-af text-[15px] font-semibold hover:opacity-80" style={{ color: "#FEFFFC" }}>Writing</Link>
+                <Link href="/careers" className="font-af text-[15px] font-semibold hover:opacity-80" style={{ color: "#FEFFFC" }}>Careers</Link>
+                {/* FIX 2: button has dark background instead of white */}
+                <Link href="#platform" className="ml-4 flex items-center gap-2 rounded-xl bg-night-sky px-5 py-2.5 font-af text-[14px] font-bold hover:opacity-90" style={{ color: "#FEFFFC" }}>
+                  Get Himalayaz
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white/10 text-[9px]">▶</span>
+                </Link>
+              </nav>
+            </div>
 
-              <div className="relative z-50 mt-auto ml-4 mr-4 mb-4 w-auto md:mr-auto lg:absolute lg:bottom-4 lg:left-4 lg:m-0">
-                <div className="relative w-full max-w-[500px] rounded-2xl border border-white/20 bg-gradient-to-r from-black/12 via-black/7 to-black/7 bg-clip-padding p-5 shadow-[0_2px_6px_0_rgba(0,0,0,0.15)] backdrop-blur-[15px] lg:p-8 lg:pr-6">
-                  <div className="relative z-10 flex flex-col items-start gap-4">
-                    <h2 className="mb-2 max-w-[25ch] text-left font-ppmondwest text-[22px] font-medium leading-[120%] tracking-[-0.44px] text-white sm:text-[28px] sm:tracking-[-0.56px] md:leading-[110%] xl:text-[40px] xl:tracking-[-0.8px]">
+            {/* Heading */}
+            <div className="relative z-10 flex w-full flex-col items-center pt-56 lg:pt-64">
+              <h1
+                className="home-hero-title flex flex-col items-center text-center font-ppmondwest text-heading-lg font-normal leading-[105%] tracking-[-2px] sm:text-[68px] lg:text-[84px] 3xl:text-[96px]"
+                style={{ color: "#FEFFFC", textShadow: "0 4px 16px rgba(0,0,0,0.2)" }}
+              >
+                <div className="flex">
+                  {line1.map((word, index) => (
+                    <span className="text-animate" key={word + index} style={{ display: "inline-block", animationDelay: `${index * 0.12}s` }}>
+                      {word}&nbsp;
+                    </span>
+                  ))}
+                </div>
+                <div className="flex">
+                  {line2.map((word, index) => (
+                    <span className="text-animate" key={word + index} style={{ display: "inline-block", animationDelay: `${(index + line1.length) * 0.12}s` }}>
+                      {word}&nbsp;
+                    </span>
+                  ))}
+                </div>
+              </h1>
+            </div>
+
+            {/* Bottom row */}
+            <div className="relative z-50 flex w-full max-w-[1440px] items-end justify-between p-12">
+              {/* FIX 3: glass card — rounded-2xl, slightly more opaque, less blur */}
+              <div className="w-full max-w-[440px]">
+                <div className="rounded-2xl border border-white/15 bg-night-sky/40 p-8 shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-md">
+                  <div className="flex flex-col items-start gap-4">
+                    <h2 className="max-w-[15ch] text-left font-ppmondwest text-[28px] font-medium leading-[110%] tracking-[-0.02em] lg:text-[36px]" style={{ color: "#FEFFFC" }}>
                       AI that runs businesses autonomously
                     </h2>
-                    <p className="max-w-[42ch] font-af text-[15px] font-medium leading-[140%] tracking-[-0.15px] text-white">
+                    <p className="max-w-[36ch] font-af text-[15px] font-medium leading-[150%] tracking-[-0.01em]" style={{ color: "rgba(254,255,252,0.80)" }}>
                       The General Intelligence Company is an applied AI lab working towards automating businesses full-stack with AI.
                     </p>
-                    <Link href="/about">
-                      <button
-                        className="group inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-none px-0 py-2 font-af text-[15px] font-medium leading-[140%] tracking-[-0.15px] text-white transition-colors duration-200 hover:text-white"
-                        type="button"
-                      >
-                        <span className="flex items-center border-b border-b-neutral-600 transition-all duration-200 hover:border-b-neutral-400">
-                          Get to know us
-                        </span>
-                        <span
-                          className="flex h-4 w-3 items-center justify-center rounded-[50.496px] border px-[1.5px] pl-[2.5px] py-0 leading-none"
-                          style={{
-                            borderColor: "rgba(255,255,255,0.24)",
-                            background:
-                              "linear-gradient(0deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.08) 100%)",
-                            boxShadow: "0 1.01px 1.01px 0 rgba(0,0,0,0.04)",
-                          }}
-                        >
-                          <ArrowUpRight size={10} strokeWidth={2} />
-                        </span>
-                      </button>
+                    <Link href="/about" className="group flex items-center gap-3 font-af text-[15px] font-bold hover:opacity-80" style={{ color: "#FEFFFC" }}>
+                      Get to know us
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/30 bg-white/10 text-[10px] transition-transform group-hover:translate-x-1">▶</span>
                     </Link>
                   </div>
                 </div>
               </div>
+
+              {/* Cookie toast */}
+              <div className="hidden lg:block">
+                <div className="flex items-center gap-5 rounded-[20px] bg-white px-6 py-4 shadow-[0_10px_40px_rgba(0,0,0,0.12)]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-100">
+                    <svg className="h-4 w-4 text-neutral-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM9 13a1 1 0 112 0 1 1 0 01-2 0zm0-7a1 1 0 112 0v4a1 1 0 11-2 0V6z" />
+                    </svg>
+                  </div>
+                  <p className="font-af text-[14px] font-semibold tracking-tight text-neutral-800">
+                    A few cookies, so things grow and flow just right.
+                  </p>
+                  <div className="ml-4 flex items-center gap-4">
+                    <button className="font-af text-[14px] font-bold text-neutral-400">Decline</button>
+                    <button className="font-af text-[14px] font-bold text-neutral-900">Accept</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="absolute right-4 top-6 z-[103] hidden items-center md:flex">
-              <svg
-                className="mb-[2px] flex-shrink-0"
-                fill="none"
-                height="12"
-                viewBox="0 0 12 12"
-                width="12"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <circle cx="5.87891" cy="5.87451" r="5.275" stroke="#FEFFFC" strokeWidth="1.2" />
-                <path
-                  d="M5.87891 4.84131L5.87891 0.659882"
-                  stroke="#FEFFFC"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.2"
-                />
-              </svg>
-              <span
-                className="ml-[10px] font-af text-[13px] font-medium leading-[140%] tracking-[-0.15px] tabular-nums"
-                style={{ color: "#FEFFFC" }}
-              >
-                5:36 AM
-              </span>
-              <span
-                className="ml-[12px] font-af text-[13px] font-medium leading-[140%] tracking-[-0.15px]"
-                style={{ color: "rgba(255,255,255,0.60)" }}
-              >
-                NYC
-              </span>
+            {/* Clock */}
+            <div className="absolute right-12 top-12 z-110 hidden items-center md:flex">
+              <div className="flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-4 py-2 backdrop-blur-md">
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="rgba(254,255,252,0.90)">
+                  <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
+                  <path strokeLinecap="round" strokeWidth={1.5} d="M12 6v6l4 2" />
+                </svg>
+                <span className="font-af text-[14px] font-bold tabular-nums" style={{ color: "#FEFFFC" }}>6:58 AM</span>
+                <span className="font-af text-[14px] font-bold" style={{ color: "rgba(254,255,252,0.50)" }}>NYC</span>
+              </div>
             </div>
+
           </div>
         </div>
       </section>

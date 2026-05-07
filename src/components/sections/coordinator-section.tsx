@@ -20,10 +20,11 @@ export function CoordinatorSection() {
               stop spending their week translating updates between disconnected tools.
             </p>
             <ul className="mt-20 grid gap-10">
-              {systemsPillars.map((pillar) => (
+              {systemsPillars.map((pillar, idx) => (
                 <li
-                  className="flex items-center gap-10 rounded-lg border border-cool-gray bg-canvas-white px-14 py-12"
+                  className="text-animate flex items-center gap-10 rounded-lg border border-cool-gray bg-canvas-white px-14 py-12"
                   key={pillar}
+                  style={{ animationDelay: `${idx * 0.1}s` }}
                 >
                   <span className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-full bg-off-white text-cofounder-blue">
                     <Sparkles size={14} strokeWidth={1.8} />
@@ -36,10 +37,11 @@ export function CoordinatorSection() {
             </ul>
           </div>
           <div className="grid gap-14">
-            {coordinatorTracks.map((track) => (
+            {coordinatorTracks.map((track, idx) => (
               <article
-                className="rounded-2xl border border-cool-gray bg-canvas-white p-18 shadow-sm-2"
+                className="text-animate rounded-2xl border border-cool-gray bg-canvas-white p-18 shadow-sm-2"
                 key={track.title}
+                style={{ animationDelay: `${(idx + systemsPillars.length) * 0.1}s` }}
               >
                 <div className="flex items-start justify-between gap-16">
                   <div>

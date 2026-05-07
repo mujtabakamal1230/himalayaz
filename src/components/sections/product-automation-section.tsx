@@ -26,10 +26,11 @@ export function ProductAutomationSection() {
               </Button>
             </div>
             <div className="grid gap-12">
-              {automationTasks.map((task) => (
+              {automationTasks.map((task, idx) => (
                 <article
-                  className="rounded-xl border border-cool-gray bg-canvas-white p-16 shadow-sm-2"
+                  className="text-animate rounded-xl border border-cool-gray bg-canvas-white p-16 shadow-sm-2"
                   key={task.title}
+                  style={{ animationDelay: `${idx * 0.1}s` }}
                 >
                   <div className="flex gap-12">
                     <span className="mt-2 inline-flex h-32 w-32 shrink-0 items-center justify-center rounded-lg border border-cool-gray bg-ash-gray text-cofounder-blue">

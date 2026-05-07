@@ -124,6 +124,15 @@ function PixelFlower() {
     [16, 13],
   ];
 
+  const allPixels = [
+    ...stem.map(([x, y]) => ({ x, y, type: "stem" as const })),
+    ...leaves.map(([x, y]) => ({ x, y, type: "leaf" as const })),
+    ...petals.map(([x, y]) => ({ x, y, type: "petal" as const })),
+  ];
+
+  // Sort by Y descending (bottom to top) to simulate growth
+  const sortedPixels = [...allPixels].sort((a, b) => b.y - a.y);
+
   return (
     <svg
       className="h-[250px] w-[200px] md:h-[450px] md:w-[300px]"
@@ -132,36 +141,32 @@ function PixelFlower() {
       xmlns="http://www.w3.org/2000/svg"
     >
       <rect fill="#eceeed" height="340" width="220" />
-      {petals.map(([x, y], idx) => (
-        <rect
-          fill={idx % 4 === 0 ? "#fce45c" : idx % 3 === 0 ? "#f9c64a" : "#f6df6f"}
-          height={pixelSize}
-          key={`petal-${x}-${y}`}
-          width={pixelSize}
-          x={x * pixelSize}
-          y={y * pixelSize}
-        />
-      ))}
-      {stem.map(([x, y]) => (
-        <rect
-          fill="#6f7e1a"
-          height={pixelSize}
-          key={`stem-${x}-${y}`}
-          width={pixelSize}
-          x={x * pixelSize}
-          y={y * pixelSize}
-        />
-      ))}
-      {leaves.map(([x, y], idx) => (
-        <rect
-          fill={idx % 2 === 0 ? "#9dbb43" : "#89a435"}
-          height={pixelSize}
-          key={`leaf-${x}-${y}`}
-          width={pixelSize}
-          x={x * pixelSize}
-          y={y * pixelSize}
-        />
-      ))}
+      {sortedPixels.map((pixel, idx) => {
+        let color = "";
+        if (pixel.type === "stem") color = "#6f7e1a";
+        else if (pixel.type === "leaf") color = idx % 2 === 0 ? "#9dbb43" : "#89a435";
+        else {
+          color = idx % 4 === 0 ? "#fce45c" : idx % 3 === 0 ? "#f9c64a" : "#f6df6f";
+        }
+
+        return (
+          <rect
+            className="pixel-animate"
+            fill={color}
+            height={pixelSize}
+            key={`${pixel.type}-${pixel.x}-${pixel.y}`}
+            style={{
+              animationDelay: `${idx * 0.02}s`,
+              transformOrigin: `${pixel.x * pixelSize + pixelSize / 2}px ${
+                pixel.y * pixelSize + pixelSize / 2
+              }px`,
+            }}
+            width={pixelSize}
+            x={pixel.x * pixelSize}
+            y={pixel.y * pixelSize}
+          />
+        );
+      })}
     </svg>
   );
 }
