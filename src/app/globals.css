@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-sky: #1f1f29;
+  --color-cofounder-blue: #0081c0;
+  --color-action-azure: #41a1cf;
+  --color-pitch-black: #000000;
+  --color-canvas-white: #ffffff;
+  --color-off-white: #fefffc;
+  --color-ash-gray: #f9faf7;
+  --color-cool-gray: #eef1ed;
+  --color-steel-gray: #dee2de;
+  --color-dark-charcoal: #171717;
+  --color-charcoal: #2c2c2c;
+  --color-rich-black: #282834;
+  --color-slate-gray: #444141;
+  --color-medium-gray: #646464;
+  --color-light-gray: #b4b8b4;
+
+  --font-ppmondwest: var(--font-ppmondwest), ui-serif, Georgia, serif;
+  --font-af: var(--font-af), ui-sans-serif, system-ui, sans-serif;
+
+  --text-caption: 13px;
+  --leading-caption: 1.5;
+  --tracking-caption: 0px;
+  --text-button-label: 16px;
+  --leading-button-label: 1.1;
+  --tracking-button-label: 0px;
+  --text-subheading: 18px;
+  --leading-subheading: 1.25;
+  --tracking-subheading: 0px;
+  --text-heading: 40px;
+  --leading-heading: 1.1;
+  --tracking-heading: 0px;
+  --text-heading-lg: 48px;
+  --leading-heading-lg: 1.1;
+  --tracking-heading-lg: 0px;
+  --text-display: 54px;
+  --leading-display: 1.1;
+  --tracking-display: 0px;
+
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-112: 112px;
+
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 50.496px;
+
+  --shadow-sm: rgba(0, 0, 0, 0.15) 0px 2px 6px 0px;
+  --shadow-subtle: rgb(222, 226, 222) 0px 0px 0px 1px;
+  --shadow-subtle-2: rgba(0, 0, 0, 0.08) 0px 1px 1px 0px,
+    rgba(0, 0, 0, 0.08) 0px 4px 5px 0px;
+  --shadow-subtle-3: rgba(0, 0, 0, 0.06) 0px 2px 2px 0px,
+    rgba(0, 0, 0, 0.04) 0px 0px 0px 5px;
+  --shadow-sm-2: rgba(0, 0, 0, 0.05) 0px 1px 8px 0px;
+}
+
+:root {
+  --background: #fefffc;
+  --foreground: #171717;
+  --section-gap: 32px;
+  --card-padding: 16px;
+  --element-gap: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-af), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "liga" 0;
+  letter-spacing: 0;
+  text-rendering: geometricPrecision;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(0, 129, 192, 0.18);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+input::placeholder {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+  }
+}
